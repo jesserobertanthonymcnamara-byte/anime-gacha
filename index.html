@@ -65,7 +65,7 @@ html[data-noload] #load{display:none}#arena{position:fixed;inset:0;z-index:40;ba
 .dots{display:flex;gap:10px}.dots i{width:14px;height:14px;border-radius:50%;background:#ffd028;animation:hop .9s infinite ease-in-out}.dots i:nth-child(2){background:#fff;animation-delay:.12s}.dots i:nth-child(3){background:#8fd0ff;animation-delay:.24s}
 @keyframes d{from{transform:translateY(-70px);opacity:0}}@keyframes wob{0%,60%,100%{transform:rotate(0)}15%{transform:rotate(-11deg)}30%{transform:rotate(10deg)}45%{transform:rotate(-5deg)}}@keyframes nudge{50%{transform:rotate(26deg)}}
 @keyframes zm{from{transform:scale(.2);opacity:0}}@keyframes up{55%{opacity:1}to{transform:translateY(-130px) rotate(-28deg);opacity:0}}@keyframes dn{55%{opacity:1}to{transform:translateY(130px) rotate(16deg);opacity:0}}@keyframes fly{from{transform:none;opacity:1}to{transform:translate(var(--x),var(--y)) rotate(300deg);opacity:0}}@keyframes gone{to{opacity:0;visibility:hidden}}@keyframes hop{40%{transform:translateY(-13px)}}
-@media(prefers-reduced-motion:reduce){#knob.idle,.drop,.wait,#load .c,.dots i{animation:none}#knob.back,#knob.auto{transition:none}}
+@media(prefers-reduced-motion:reduce){#arena.hit{animation:none}.flash,.half,.bit{display:none}.rays{animation:none}.win{animation:fin .4s both}}@media(prefers-reduced-motion:reduce){#knob.idle,.drop,.wait,#load .c,.dots i{animation:none}#knob.back,#knob.auto{transition:none}}
 @media(min-width:621px){main>.band:first-child{padding-top:72px}}@media(max-width:620px){#slip:has(.cv){grid-template-columns:1fr}#slip .cv{max-width:210px;margin:auto}.hero{grid-template-columns:minmax(0,1fr)}.stick{position:static}#mach{max-width:min(260px,calc(100vw - 128px))}}
 /*info*/.info{display:flex;gap:12px;align-items:center;margin:8px 0}.info span{display:block;font-size:15px}.age{flex:none}/*end*/
 .po{position:relative;display:block;aspect-ratio:2/3;width:100%;border-radius:14px;overflow:hidden;color:#fff;container-type:inline-size}.po svg{position:absolute;inset:0;width:100%;height:100%}.po span{position:absolute;left:8%;right:8%;bottom:6%;font:400 12px/1.12 "Dela Gothic One",Impact,sans-serif;font-size:11.5cqw;overflow-wrap:break-word}.po .lg{font-size:9cqw}
@@ -83,7 +83,7 @@ try{look(JSON.parse(localStorage.getItem('anime-gacha'))||{})}catch(e){look({})}
 </script></head><body>
 <div id="load" role="status"><svg viewBox="0 0 200 200" aria-hidden="true"><ellipse cx="100" cy="186" rx="62" ry="9" style="fill:var(--md)"/><g class="c"><g transform="rotate(-20 100 100)"><circle cx="100" cy="100" r="80" fill="#fffdf5"/><path d="M20 100a80 80 0 0 1 160 0z" fill="#1746c7"/><path d="M20 97h160v6H20z" fill="#2b0f14" opacity=".28"/><path d="M100 112l9 19 21 3-15 14 4 21-19-10-19 10 4-21-15-14 21-3z" fill="#ffd028"/><path d="M48 72q12-30 44-36" stroke="#fff" stroke-width="10" stroke-linecap="round" fill="none"/></g></g></svg><p>Anime gacha</p><div class="dots" aria-hidden="true"><i></i><i></i><i></i></div></div>
 <div id="pop" aria-hidden="true"></div>
-<div id="arena" role="dialog" aria-modal="true" aria-labelledby="ahead" hidden><div class="say"><p id="ahead">Throw it at the wall!</p><button id="easy">Just open it</button></div><div id="ball"></div></div>
+<div id="arena" role="dialog" aria-modal="true" aria-labelledby="ahead" hidden><div class="say"><p id="ahead">Swipe to throw it at the wall!</p><button id="easy">Just open it</button></div><div id="ball"></div></div>
 <button id="gear" aria-label="Settings" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M10.3 2.5h3.4l.6 2.8 1.7.8 2.5-1.5 2.4 2.4-1.5 2.5.8 1.7 2.3.6v3.4l-2.6.6-.7 1.7 1.5 2.4-2.4 2.4-2.4-1.5-1.7.7-.6 2.6h-3.4l-.6-2.6-1.7-.7-2.4 1.5-2.4-2.4 1.5-2.4-.7-1.7-2.6-.6v-3.4l2.6-.6.7-1.7L3.500 7l2.400-2.400 2.400 1.500 1.700-.8z" transform="translate(.6 .3) scale(.95)"/></svg></button>
 <dialog id="set" aria-labelledby="sett"><div class="head"><h2 id="sett">Settings</h2><button id="sx">Done</button></div>
 <h3>Background</h3><div class="sw" id="bgs"></div><h3>Machine</h3><div class="sw" id="mcs"></div>
@@ -426,27 +426,27 @@ const unpend=()=>{pend=null;$('out').innerHTML='';for(const k of['tabindex','rol
 const dispense=t=>{pend=t;FX.drop();const c=col(by[t]);let b=B[0];for(const q of B)if(q.y-q.x*.3>b.y-b.x*.3)b=q;
  b.x=80+Math.random()*200;b.y=W.t+W.R;b.vx=b.vy=0;b.c=C[Math.random()*7|0];$('caps').children[B.indexOf(b)].children[1].setAttribute('fill',b.c);shake(4);
  $('out').innerHTML=`<g class="drop"><g class="wait">${cap(104,434,29,c,-18)}</g></g>`;$('out').setAttribute('tabindex','0');$('out').setAttribute('role','button');$('out').setAttribute('aria-label','Open the capsule');
- $('go').textContent='Open the capsule';tip('Tap the capsule to open it!');if(S.thr&&!calm.matches)setTimeout(()=>{if(pend===t&&!busy&&!$('set').open)open()},900)};
-const open=()=>{if(!pend||busy)return;S.thr&&!calm.matches?arena():crack()};
+ $('go').textContent='Open the capsule';tip('Tap the capsule to open it!');if(S.thr)setTimeout(()=>{if(pend===t&&!busy&&!$('set').open)open()},900)};
+const open=()=>{if(!pend||busy)return;S.thr?arena():crack()};
 const crack=()=>{if(!pend||busy)return;const t=pend,c=col(by[t]);busy=true;unpend();
  const show1=()=>{FX.yay();S.cur=t;S.recent=[...S.recent,t].slice(-40);say('');draw();$('slip').scrollIntoView({block:innerWidth<=620?'start':'nearest',behavior:calm.matches?'auto':'smooth'})};
  if(calm.matches){FX.pop();show1();busy=false;return}
  $('pop').innerHTML=`<svg viewBox="0 0 200 200"><g class="z"><path class="b" d="M10 100a90 90 0 0 0 180 0z" fill="#fffdf5" stroke="#2b0f14" stroke-width="3"/><path class="a" d="M10 100a90 90 0 0 1 180 0z" fill="${c}" stroke="#2b0f14" stroke-width="3"/></g></svg>`+Array.from({length:22},(_,i)=>{const a=i/22*6.283,d=120+i*37%110;return`<i style="background:${C[i%7]};--x:${(Math.cos(a)*d).toFixed()}px;--y:${(Math.sin(a)*d).toFixed()}px"></i>`}).join('');
  setTimeout(FX.pop,290);setTimeout(show1,480);setTimeout(()=>{$('pop').innerHTML='';busy=false},1200)};
 // Throwing: the ball follows the finger, then flies. Hitting a screen edge hard bursts it; three softer hits do too.
-let T=null;const HARD=1.05,SOFT=.32,BR=62;
+let T=null;const HARD=.45,SOFT=.08,BR=62;
 const arena=()=>{const c=col(by[pend]),q=$('out').getBoundingClientRect();T={t:pend,c,x:q.x+q.width/2||innerWidth/2,y:q.y+q.height/2||innerHeight/2,vx:0,vy:0,a:-18,hits:0,held:null,thrown:false,last:performance.now(),raf:0};
  T.x=Math.max(BR,Math.min(innerWidth-BR,T.x));T.y=Math.max(BR,Math.min(innerHeight-BR,T.y));T.vx=(innerWidth/2-T.x)/900;T.vy=-Math.sqrt(2*.0016*Math.max(60,T.y-innerHeight*.5));
  $('ball').innerHTML=`<svg viewBox="0 0 128 128">${cap(64,64,60,c)}<g class="ck" fill="none" stroke="#2b0f14" stroke-width="3.500" stroke-linejoin="round"><path d="M22 40l18 10-6 14 16 6-4 14"/><path d="M104 34l-16 14 8 12-18 8 6 18-12 10"/></g></svg>`;$('ball').dataset.d=0;
- $('ahead').textContent='Throw it at the wall!';$('arena').className='';$('arena').hidden=false;document.querySelector('main').inert=$('gear').inert=true;$('easy').focus({preventScroll:true});T.raf=requestAnimationFrame(fly)};
+ $('ahead').textContent='Swipe to throw it at the wall!';$('arena').className='';$('arena').hidden=false;document.querySelector('main').inert=$('gear').inert=true;$('easy').focus({preventScroll:true});T.raf=requestAnimationFrame(fly)};
 const shut=()=>{if(T)cancelAnimationFrame(T.raf);T=null;$('arena').hidden=true;$('arena').querySelectorAll('.fx,.win,.rays').forEach(e=>e.remove());document.querySelector('main').inert=$('gear').inert=false};
 const fx=(k,x,y,h='',v='')=>{const e=document.createElement('div');e.className='fx '+k;e.style.cssText=(k==='flash'?'':`left:${x}px;top:${y}px;`)+v;e.innerHTML=h;$('arena').insertBefore(e,$('ball'));return e};
 const place=()=>$('ball').style.transform=`translate(${T.x}px,${T.y}px) rotate(${T.a}deg)`;
 const bang=(s,x,y)=>{if(!T.thrown){if(s>.12)FX.clack();return false}if(s>=HARD||(s>=SOFT&&T.hits>=2)){smash(x,y);return true}
  if(s>=SOFT){T.thrown=false;T.hits++;$('ball').dataset.d=T.hits;FX.drop();const e=fx('ring',x,y);setTimeout(()=>e.remove(),520);$('ahead').textContent=T.hits===1?'Harder!':'One more!'}else if(s>.12)FX.clack();return false};
 const fly=n=>{if(!T)return;const d=Math.min(34,Math.max(1,n-T.last)),W=innerWidth,H=innerHeight;T.last=n;
- if(!T.held){T.vy+=.0016*d;T.x+=T.vx*d;T.y+=T.vy*d;T.a+=T.vx*d*.5;
-  for(const[k,v,lo,hi]of[['x','vx',BR,W-BR],['y','vy',BR,H-BR]]){const low=T[k]<lo;if(low||T[k]>hi){T[k]=low?lo:hi;const out=low?T[v]<0:T[v]>0;if(!out)continue;const s=k==='y'&&!low&&T.down<.4?0:Math.abs(T[v]);T[v]*=-.62;if(k==='y'&&!low){T.vx*=.985;if(s<.09)T.vy=0}
+ if(!T.held){if(!T.thrown)T.vy+=.0016*d;T.x+=T.vx*d;T.y+=T.vy*d;T.a+=T.vx*d*.5;
+  for(const[k,v,lo,hi]of[['x','vx',BR,W-BR],['y','vy',BR,H-BR]]){const low=T[k]<lo;if(low||T[k]>hi){T[k]=low?lo:hi;const out=low?T[v]<0:T[v]>0;if(!out)continue;const s=T.thrown?T.power:Math.abs(T[v]);T[v]*=-.62;if(k==='y'&&!low){T.vx*=.985;if(s<.09)T.vy=0}
     if(bang(s,k==='x'?(low?0:W):T.x,k==='y'?(low?0:H):T.y))return}}}
  place();T.raf=requestAnimationFrame(fly)};
 const smash=(x,y)=>{const{t,c}=T;cancelAnimationFrame(T.raf);T=null;busy=true;FX.smash();setTimeout(FX.yay,380);$('arena').className='hit done';
@@ -459,9 +459,18 @@ const smash=(x,y)=>{const{t,c}=T;cancelAnimationFrame(T.raf);T=null;busy=true;FX
  unpend();S.cur=t;S.recent=[...S.recent,t].slice(-40);say('');draw();
  const w=document.createElement('div'),v=$('slip').querySelector('.cv')?.cloneNode(true),b=document.createElement('b'),z=document.createElement('div');z.className='rays';w.className='win';b.textContent=t;if(v)w.append(v);w.append(b);$('arena').append(z,w);
  let over=false;const end=()=>{if(over)return;over=true;$('arena').onclick=null;shut();busy=false;$('slip').scrollIntoView({block:innerWidth<=620?'start':'nearest'})};setTimeout(()=>{if(!over)$('arena').onclick=end},700);setTimeout(end,2900)};
-$('ball').addEventListener('pointerdown',e=>{if(!T)return;e.preventDefault();$('ball').setPointerCapture(e.pointerId);T.held={dx:T.x-e.clientX,dy:T.y-e.clientY,p:[[e.clientX,e.clientY,performance.now()]]};T.vx=T.vy=0});
-$('ball').addEventListener('pointermove',e=>{const h=T?.held;if(!h)return;h.p.push([e.clientX,e.clientY,performance.now()]);if(h.p.length>12)h.p.shift();T.x=Math.max(BR,Math.min(innerWidth-BR,e.clientX+h.dx));T.y=Math.max(BR,Math.min(innerHeight-BR,e.clientY+h.dy))});
-for(const k of['pointerup','pointercancel'])$('ball').addEventListener(k,()=>{const h=T?.held;if(!h)return;T.held=null;const n=performance.now(),z=h.p[h.p.length-1],a=h.p.find(q=>z[2]-q[2]<=90)||z,d=Math.max(12,z[2]-a[2]);if(n-z[2]<90){const m=v=>Math.max(-4.5,Math.min(4.5,v/d));T.vx=m(z[0]-a[0]);T.vy=m(z[1]-a[1])}T.thrown=Math.hypot(T.vx,T.vy)>.25;T.down=T.vy;T.last=n});
+// A swipe anywhere on the stage moves the ball, so nobody has to hit it exactly. Slamming it into a wall while still holding it counts too.
+const speed=(p,now)=>{let b=[0,0],m=0;for(let i=0;i<p.length;i++)for(let j=i+1;j<p.length;j++){const d=p[j][2]-p[i][2];if(now-p[i][2]>160||d<14)continue;const x=(p[j][0]-p[i][0])/d,y=(p[j][1]-p[i][1])/d,q=Math.hypot(x,y);if(q>m){m=q;b=[x,y]}}const k=m>4?4/m:1;return[b[0]*k,b[1]*k]};
+const grab=(id,x,y,t)=>{if(!T||T.held)return;T.held={id,dx:T.x-x,dy:T.y-y,p:[[x,y,t]]};T.vx=T.vy=0};
+const drag2=(id,x,y,t)=>{const h=T?.held;if(!h||h.id!==id)return;h.p.push([x,y,t]);if(h.p.length>14)h.p.shift();const W=innerWidth,H=innerHeight,nx=x+h.dx,ny=y+h.dy;T.x=Math.max(BR,Math.min(W-BR,nx));T.y=Math.max(BR,Math.min(H-BR,ny));
+ const[vx,vy]=speed(h.p,t),sx=nx<BR?-vx:nx>W-BR?vx:0,sy=ny<BR?-vy:ny>H-BR?vy:0,v=Math.max(sx,sy);if(v<SOFT)return;
+ T.held=null;T.thrown=true;T.vx=vx*(sx>0?-.4:.4);T.vy=vy*(sy>0?-.4:.4);place();bang(v,sx>=sy?(vx<0?0:W):T.x,sx>=sy?T.y:(vy<0?0:H))};
+const letgo=(id,t)=>{const h=T?.held;if(!h||h.id!==id)return;T.held=null;if(t-h.p[h.p.length-1][2]<130)[T.vx,T.vy]=speed(h.p,t);T.power=Math.hypot(T.vx,T.vy);T.thrown=T.power>=SOFT;if(T.thrown&&T.power<.5){T.vx*=.5/T.power;T.vy*=.5/T.power}T.last=performance.now()};
+{const A=$('arena'),free=e=>!e.target.closest('#easy');
+ if('ontouchstart'in window){A.addEventListener('touchstart',e=>{if(!T||!free(e))return;e.preventDefault();const t=e.changedTouches[0];grab(t.identifier,t.clientX,t.clientY,e.timeStamp)},{passive:false});
+  A.addEventListener('touchmove',e=>{if(e.cancelable)e.preventDefault();for(const t of e.changedTouches)drag2(t.identifier,t.clientX,t.clientY,e.timeStamp)},{passive:false});
+  for(const k of['touchend','touchcancel'])A.addEventListener(k,e=>{for(const t of e.changedTouches)letgo(t.identifier,e.timeStamp)})}
+ A.addEventListener('mousedown',e=>{if(!T||!free(e))return;e.preventDefault();grab('m',e.clientX,e.clientY,e.timeStamp)});addEventListener('mousemove',e=>drag2('m',e.clientX,e.clientY,e.timeStamp));addEventListener('mouseup',e=>letgo('m',e.timeStamp))}
 $('easy').onclick=()=>{if(!T)return;shut();crack()};
 $('arena').addEventListener('keydown',e=>{if(e.key==='Escape'&&T){shut();$('go').focus({preventScroll:true})}});
 const finish=from=>{const t=pick();if(!t){rot(from,'back');requestAnimationFrame(()=>rot(0,'back'));return}
