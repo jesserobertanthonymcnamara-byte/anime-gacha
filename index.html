@@ -61,6 +61,9 @@ html[data-noload] #load{display:none}#arena{position:fixed;inset:0;z-index:40;ba
 .win{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;padding:24px;text-align:center;animation:burst .55s .3s cubic-bezier(.2,1.5,.5,1) both}.win .cv{width:min(58vw,250px);height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:18px;box-shadow:0 0 0 5px #fff,0 0 60px #ffd028aa}.win b{font:400 clamp(24px,7vw,36px)/1.1 "Dela Gothic One",Impact,sans-serif;max-width:12em}
 .rays{position:absolute;left:50%;top:50%;width:200vmax;height:200vmax;margin:-100vmax;background:repeating-conic-gradient(#ffd02838 0 10deg,transparent 10deg 20deg);animation:fin .4s .3s both,turn 14s linear infinite}
 @keyframes fin{from{opacity:0}}@keyframes ring{to{transform:scale(5);opacity:0}}@keyframes fla{from{opacity:.9}to{opacity:0}}@keyframes crk{0%{transform:scale(.3)}15%,60%{transform:none;opacity:1}100%{opacity:0}}@keyframes shard{from{opacity:1}60%{opacity:1}to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}@keyframes quake{15%{transform:translate(-13px,8px)}30%{transform:translate(12px,-9px)}45%{transform:translate(-9px,-6px)}60%{transform:translate(7px,6px)}80%{transform:translate(-3px,2px)}}@keyframes burst{from{transform:scale(.1) rotate(-14deg);opacity:0}}@keyframes turn{to{transform:rotate(360deg)}}
+#big{position:fixed;inset:0;z-index:45;background:var(--bg);touch-action:none;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}#big[hidden]{display:none}#big canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#big .bar{position:absolute;z-index:1;left:10px;right:10px;top:calc(10px + env(safe-area-inset-top,0px));display:flex;gap:6px;justify-content:center}#big .bar button{padding:0 13px;font-size:15px;white-space:nowrap}#bn{position:absolute;left:0;right:0;bottom:calc(8px + env(safe-area-inset-bottom,0px));text-align:center;font-weight:700;pointer-events:none}
+#bigb{width:100%;margin-top:16px;background:var(--m);color:var(--mt);border-color:var(--md)}
 #load{background:var(--m);color:var(--mt);align-content:center;gap:22px;animation:gone .3s 8s forwards}#load.bye{animation:gone .3s forwards}#load svg{width:min(46vw,190px);overflow:visible}#load p{font:400 28px/1.1 "Dela Gothic One",Impact,sans-serif}#load .c{transform-origin:100px 178px;animation:wob .8s infinite ease-in-out}
 .dots{display:flex;gap:10px}.dots i{width:14px;height:14px;border-radius:50%;background:#ffd028;animation:hop .9s infinite ease-in-out}.dots i:nth-child(2){background:#fff;animation-delay:.12s}.dots i:nth-child(3){background:#8fd0ff;animation-delay:.24s}
 @keyframes d{from{transform:translateY(-70px);opacity:0}}@keyframes wob{0%,60%,100%{transform:rotate(0)}15%{transform:rotate(-11deg)}30%{transform:rotate(10deg)}45%{transform:rotate(-5deg)}}@keyframes nudge{50%{transform:rotate(26deg)}}
@@ -83,10 +86,11 @@ try{look(JSON.parse(localStorage.getItem('anime-gacha'))||{})}catch(e){look({})}
 </script></head><body>
 <div id="load" role="status"><svg viewBox="0 0 200 200" aria-hidden="true"><ellipse cx="100" cy="186" rx="62" ry="9" style="fill:var(--md)"/><g class="c"><g transform="rotate(-20 100 100)"><circle cx="100" cy="100" r="80" fill="#fffdf5"/><path d="M20 100a80 80 0 0 1 160 0z" fill="#1746c7"/><path d="M20 97h160v6H20z" fill="#2b0f14" opacity=".28"/><path d="M100 112l9 19 21 3-15 14 4 21-19-10-19 10 4-21-15-14 21-3z" fill="#ffd028"/><path d="M48 72q12-30 44-36" stroke="#fff" stroke-width="10" stroke-linecap="round" fill="none"/></g></g></svg><p>Anime gacha</p><div class="dots" aria-hidden="true"><i></i><i></i><i></i></div></div>
 <div id="pop" aria-hidden="true"></div>
+<div id="big" role="dialog" aria-modal="true" aria-label="Big gacha machine" hidden><canvas id="bc" aria-hidden="true"></canvas><div class="bar"><button id="bx">Close</button><button id="bt">Turn</button><button id="bs">Shake</button><button id="bg2" aria-pressed="false">Tilt</button><button id="bm">More</button></div><p id="bn" role="status"></p></div>
 <div id="arena" role="dialog" aria-modal="true" aria-labelledby="ahead" hidden><div class="say"><p id="ahead">Swipe to throw it at the wall!</p><button id="easy">Just open it</button></div><div id="ball"></div></div>
 <button id="gear" aria-label="Settings" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M10.3 2.5h3.4l.6 2.8 1.7.8 2.5-1.5 2.4 2.4-1.5 2.5.8 1.7 2.3.6v3.4l-2.6.6-.7 1.7 1.5 2.4-2.4 2.4-2.4-1.5-1.7.7-.6 2.6h-3.4l-.6-2.6-1.7-.7-2.4 1.5-2.4-2.4 1.5-2.4-.7-1.7-2.6-.6v-3.4l2.6-.6.7-1.7L3.500 7l2.400-2.400 2.400 1.500 1.700-.8z" transform="translate(.6 .3) scale(.95)"/></svg></button>
 <dialog id="set" aria-labelledby="sett"><div class="head"><h2 id="sett">Settings</h2><button id="sx">Done</button></div>
-<h3>Background</h3><div class="sw" id="bgs"></div><h3>Machine</h3><div class="sw" id="mcs"></div>
+<button id="bigb">Big gacha machine</button><h3>Background</h3><div class="sw" id="bgs"></div><h3>Machine</h3><div class="sw" id="mcs"></div>
 <label class="chk">Sounds<input type="checkbox" id="snd"></label><label class="chk">Throw capsules to open them<input type="checkbox" id="thr"></label><label class="chk">Loading screen<input type="checkbox" id="lod"></label><button id="reset">Reset colours</button></dialog>
 <main>
 <section class="band"><div class="in hero">
@@ -426,7 +430,7 @@ const unpend=()=>{pend=null;$('out').innerHTML='';for(const k of['tabindex','rol
 const dispense=t=>{pend=t;FX.drop();const c=col(by[t]);let b=B[0];for(const q of B)if(q.y-q.x*.3>b.y-b.x*.3)b=q;
  b.x=80+Math.random()*200;b.y=W.t+W.R;b.vx=b.vy=0;b.c=C[Math.random()*7|0];$('caps').children[B.indexOf(b)].children[1].setAttribute('fill',b.c);shake(4);
  $('out').innerHTML=`<g class="drop"><g class="wait">${cap(104,434,29,c,-18)}</g></g>`;$('out').setAttribute('tabindex','0');$('out').setAttribute('role','button');$('out').setAttribute('aria-label','Open the capsule');
- $('go').textContent='Open the capsule';tip('Tap the capsule to open it!');if(S.thr)setTimeout(()=>{if(pend===t&&!busy&&!$('set').open)open()},900)};
+ $('go').textContent='Open the capsule';tip('Tap the capsule to open it!');if(S.thr)setTimeout(()=>{if(pend===t&&!busy&&!$('set').open&&$('big').hidden)open()},900)};
 const open=()=>{if(!pend||busy)return;S.thr?arena():crack()};
 const crack=()=>{if(!pend||busy)return;const t=pend,c=col(by[t]);busy=true;unpend();
  const show1=()=>{FX.yay();S.cur=t;S.recent=[...S.recent,t].slice(-40);say('');draw();$('slip').scrollIntoView({block:innerWidth<=620?'start':'nearest',behavior:calm.matches?'auto':'smooth'})};
@@ -487,6 +491,57 @@ $('gear').onclick=()=>$('set').showModal();$('sx').onclick=()=>$('set').close();
  const b=e.target.closest('[data-k]');if(b){S[b.dataset.k]=b.dataset.c;setlook();keep()}});
 $('set').addEventListener('input',e=>{if(e.target.type==='color'){S[e.target.id]=e.target.value;setlook();keep()}});
 $('thr').onchange=e=>{S.thr=e.target.checked;keep()};$('lod').onchange=e=>{S.load=e.target.checked;setlook();keep()};$('reset').onclick=()=>{S.bgc=S.mac='';setlook();keep()};
+// The big machine: a toy drawn on a canvas. glass and tray are two boxes of balls sharing one physics step.
+$('big').toy=(()=>{const cv=$('bc'),g=cv.getContext('2d');let L=null,glass=[],tray=[],bits=[],hold=new Map(),kn=0,auto=0,kd=null,raf=0,last=0,pops=0,tilt=null,sprites={},css={};
+const GOLD='#f9b400',plain=C.filter(c=>c.toLowerCase()!=='#ffc400'),colour=()=>Math.random()<.06?GOLD:plain[Math.random()*plain.length|0],ball=(x,y)=>({x,y,vx:0,vy:0,a:Math.random()*360,c:colour()});
+const note=t=>$('bn').textContent=t||(pops?`Popped: ${pops}`:'Fling the balls and turn the big knob');
+const sprite=c=>{if(sprites[c])return sprites[c];const k=L.d,R=L.R,e=document.createElement('canvas');e.width=e.height=Math.ceil(R*2*k)+2;const q=e.getContext('2d');q.translate(e.width/2,e.height/2);q.scale(k,k);const ar=(a,b,f)=>{q.beginPath();q.arc(0,0,R,a,b);q.fillStyle=f;q.fill()};ar(0,7,'#fffdf5');ar(Math.PI,7,c);q.beginPath();q.arc(0,0,R,Math.PI,Math.PI*2);q.closePath();q.fillStyle=c;q.fill();q.fillStyle='#2b0f1448';q.fillRect(-R,-R*.05,R*2,R*.1);
+ if(c===GOLD){q.fillStyle='#d98a00';q.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,d=i%2?R*.17:R*.4;q.lineTo(Math.cos(a)*d,Math.sin(a)*d+R*.42)}q.fill()}
+ q.strokeStyle='#fffc';q.lineWidth=R*.14;q.lineCap='round';q.beginPath();q.arc(0,0,R*.7,3.5,4.4);q.stroke();return sprites[c]=e};
+const lay=()=>{const W=innerWidth,H=innerHeight,cs=getComputedStyle($('big')),d=Math.min(2,devicePixelRatio||1),bar=$('bx').getBoundingClientRect().bottom+12,foot=H-$('bn').getBoundingClientRect().top+10,h=Math.max(200,H-bar-foot),w=Math.min(W-20,h*.72),x=(W-w)/2,p=w*.05,gh=h*.58,old=L;
+ L={W,H,d,x,y:bar,w,h,R:w*.074,g:{l:x+p,r:x+w-p,t:bar+p,b:bar+p+gh},p:{l:x+p,r:x+w-p,t:bar+gh+p*2,b:bar+h-p}};const P=L.p,ph=P.b-P.t,pw=P.r-P.l;L.k={r:Math.min(pw*.21,ph*.4)};L.k.x=P.r-pw*.05-L.k.r;L.k.y=P.t+ph/2;L.t={l:P.l+pw*.05,r:L.k.x-L.k.r-pw*.06,t:P.t+ph*.1,b:P.b-ph*.08};
+ cv.width=W*d;cv.height=H*d;sprites={};for(const k of['--m','--md','--ml','--ink'])css[k]=cs.getPropertyValue(k).trim();
+ if(old)for(const[a,o,n]of[[glass,old.g,L.g],[tray,old.t,L.t]])for(const b of a){b.x=n.l+(b.x-o.l)*(n.r-n.l)/(o.r-o.l);b.y=n.t+(b.y-o.t)*(n.b-n.t)/(o.b-o.t)}};
+const room=()=>Math.floor((L.g.r-L.g.l)*(L.g.b-L.g.t)*.74/(Math.PI*L.R*L.R));
+const drop=()=>{const G=L.g;glass.push(ball(G.l+L.R+Math.random()*(G.r-G.l-L.R*2),G.t+L.R))};
+const move=(A,X)=>{const R=L.R,D=R*2,gx=(tilt?tilt.x:0)*R*.017,gy=(tilt?tilt.y:1)*R*.017,top=R*.55;for(const b of A){b.px=b.x;b.py=b.y;if(b.h){b.x+=(b.h.x-b.x)*.5;b.y+=(b.h.y-b.y)*.5}else{b.vx+=gx;b.vy+=gy;b.x+=b.vx;b.y+=b.vy}}
+ for(let n=0;n<6;n++){for(let i=0;i<A.length;i++)for(let j=i+1;j<A.length;j++){const p=A[i],q=A[j];let x=q.x-p.x,y=q.y-p.y;if(Math.abs(x)>=D||Math.abs(y)>=D)continue;let d=Math.hypot(x,y);if(d>=D)continue;if(d<.01){x=.01;y=0;d=.01}const m=(D-d)/d,a=p.h?.1:q.h?.9:.5;p.x-=x*m*a;p.y-=y*m*a;q.x+=x*m*(1-a);q.y+=y*m*(1-a)}
+  for(const b of A){b.x=Math.min(X.r-R,Math.max(X.l+R,b.x));b.y=Math.min(X.b-R,Math.max(X.t+R,b.y))}}
+ let e=0;for(const b of A){const ox=b.vx,oy=b.vy,k=v=>Math.max(-top,Math.min(top,v*.985));b.vx=k(b.x-b.px);b.vy=k(b.y-b.py);
+  // bounce off the walls
+  if((b.x<=X.l+R+.01&&ox<-1)||(b.x>=X.r-R-.01&&ox>1))b.vx=-ox*.6;if((b.y<=X.t+R+.01&&oy<-1)||(b.y>=X.b-R-.01&&oy>1))b.vy=-oy*.5;
+  b.a+=b.vx*57/R;e=Math.max(e,Math.hypot(b.vx-ox,b.vy-oy))}if(e>R*.13)FX.clack()};
+const burst=(b,n)=>{if(!calm.matches)for(let i=0;i<n;i++){const a=Math.random()*6.283,v=2+Math.random()*7;bits.push({x:b.x,y:b.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-3,a:a*50,c:i%4?C[i%7]:b.c,l:1})}};
+const pop=b=>{tray.splice(tray.indexOf(b),1);pops++;const gold=b.c===GOLD;FX.pop();if(gold)setTimeout(FX.yay,90);burst(b,gold?60:20);drop();note(gold?`Gold ball! Popped: ${pops}`:'')};
+const give=()=>{const T=L.t;while(tray.length>=5)pop(tray[0]);const free=glass.filter(b=>!b.h);if(!free.length)return;const b=free.reduce((a,q)=>q.y>a.y?q:a);glass.splice(glass.indexOf(b),1);b.x=T.l+L.R+Math.random()*Math.max(0,T.r-T.l-L.R*2);b.y=T.t+L.R;b.vx=0;b.vy=2;tray.push(b);FX.drop();if(!pops)note('Tap a ball in the tray to pop it')};
+const jolt=f=>{for(const b of glass.concat(tray)){b.vx+=(Math.random()-.5)*L.R*f;b.vy-=Math.random()*L.R*f*.8}FX.clack()};
+const spin=v=>{const o=kn;kn=Math.max(0,kn+v);if((o/30|0)!==(kn/30|0))FX.tick();if(kn>=360){kn-=360;give()}};
+const rr=(x,y,w,h,r,f)=>{r=Math.min(r,w/2,h/2);g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();if(f){g.fillStyle=f;g.fill()}};
+const balls=A=>{for(const b of A){const e=sprite(b.c),s=e.width/L.d;g.save();g.translate(b.x,b.y);g.rotate(b.a/57.2958);g.drawImage(e,-s/2,-s/2,s,s);g.restore()}};
+const paint=()=>{const{x,y,w,h,d,g:G,p:P,t:T,k:K}=L,q=w*.05,box=(X,r,f)=>rr(X.l,X.t,X.r-X.l,X.b-X.t,r,f);g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,L.W,L.H);rr(x,y,w,h,w*.1,css['--m']);g.save();g.clip();g.fillStyle=css['--ml'];g.fillRect(x,y,q*.45,h);g.fillStyle=css['--md'];g.fillRect(x+w-q*.6,y,q*.6,h);g.restore();
+ rr(G.l-4,G.t-4,G.r-G.l+8,G.b-G.t+8,L.R*.95,css['--md']);box(G,L.R*.8,'#c9ecf8');g.save();g.clip();balls(glass);g.fillStyle='#ffffff40';g.beginPath();g.moveTo(G.l+w*.1,G.t);g.lineTo(G.l+w*.24,G.t);g.lineTo(G.l+w*.02,G.b);g.lineTo(G.l-w*.12,G.b);g.fill();g.restore();
+ box(P,w*.05,'#fff6df');box(T,L.R*.8,'#4a0a12');g.save();g.clip();balls(tray);g.restore();g.fillStyle='#c3c9d4';g.fillRect(T.l-4,T.b-3,T.r-T.l+8,9);
+ g.save();g.translate(K.x,K.y);const ci=(r,f)=>{g.beginPath();g.arc(0,0,r,0,7);g.fillStyle=f;g.fill()};ci(K.r,'#c3c9d4');ci(K.r*.86,'#eef1f6');g.rotate(kn/57.2958);rr(-K.r*.24,-K.r*.9,K.r*.48,K.r*1.8,K.r*.24,'#1746c7');rr(-K.r*.15,-K.r*.78,K.r*.12,K.r*1.56,K.r*.06,'#6f95ff');g.restore();
+ for(const b of bits){g.save();g.globalAlpha=Math.max(0,Math.min(1,b.l*2));g.translate(b.x,b.y);g.rotate(b.a/57);g.fillStyle=b.c;g.fillRect(-5,-5,10,10);g.restore()}};
+const loop=t=>{const n=Math.min(3,Math.max(1,Math.round((t-last)/16.7)));last=t;for(let i=0;i<n;i++){if(auto>0){const v=Math.min(auto,11);auto-=v;spin(v)}else if(!kd&&kn>0)kn=kn<2?0:kn*.88;move(glass,L.g);move(tray,L.t);for(const b of bits){b.x+=b.vx;b.y+=b.vy;b.vy+=.3;b.a+=9;b.l-=.018}}bits=bits.filter(b=>b.l>0);paint();raf=requestAnimationFrame(loop)};
+const turn=()=>{if(!auto)auto=360-kn};
+const over=e=>Math.atan2(e.clientY-L.k.y,e.clientX-L.k.x)*57.2958,near=(A,e,m)=>{let o=null,z=m;for(const b of A){const d=Math.hypot(b.x-e.clientX,b.y-e.clientY);if(d<z&&!b.h){z=d;o=b}}return o};
+cv.addEventListener('pointerdown',e=>{e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}
+ if(Math.hypot(e.clientX-L.k.x,e.clientY-L.k.y)<L.k.r*1.15){if(!kd&&!auto)kd={id:e.pointerId,a:over(e),m:0};return}
+ const t=near(tray,e,L.R*1.5);if(t){pop(t);return}
+ const b=near(glass,e,L.R*1.6);if(b){b.h={x:e.clientX,y:e.clientY};hold.set(e.pointerId,b);FX.clack()}});
+cv.addEventListener('pointermove',e=>{if(kd?.id===e.pointerId){const n=over(e);let d=n-kd.a;d-=Math.round(d/360)*360;kd.a=n;kd.m+=Math.abs(d);spin(d);return}const b=hold.get(e.pointerId);if(b){b.h.x=e.clientX;b.h.y=e.clientY}});
+for(const k of['pointerup','pointercancel'])cv.addEventListener(k,e=>{if(kd?.id===e.pointerId){const m=kd.m;kd=null;if(k==='pointerup'&&m<12)turn()}const b=hold.get(e.pointerId);if(b){delete b.h;hold.delete(e.pointerId)}});
+$('big').addEventListener('touchmove',e=>{if(e.cancelable)e.preventDefault()},{passive:false});
+// Tilting. iPhones ask the person first, and only after a tap.
+let jt=0;const onTilt=e=>{if(e.beta==null||!tilt)return;const a=(screen.orientation?.angle??window.orientation??0)/57.2958,b=e.beta/57.2958,c=e.gamma/57.2958,x=Math.cos(b)*Math.sin(c),y=Math.sin(b);tilt.live=true;tilt.x=1.5*(x*Math.cos(a)+y*Math.sin(a));tilt.y=1.5*(y*Math.cos(a)-x*Math.sin(a))},onMove=e=>{const a=e.acceleration,n=performance.now();if(a&&a.x!=null&&Math.hypot(a.x,a.y,a.z)>13&&n-jt>160){jt=n;jolt(.45)}};
+const still=()=>{tilt=null;removeEventListener('deviceorientation',onTilt);removeEventListener('devicemotion',onMove);$('bg2').setAttribute('aria-pressed',false)};
+const tilting=async()=>{if(tilt){still();note();return}try{const D=window.DeviceOrientationEvent,M=window.DeviceMotionEvent;if(!D)throw 0;const ask=[D,M].filter(o=>o?.requestPermission).map(o=>o.requestPermission());if((await Promise.all(ask)).some(v=>v!=='granted'))throw 0;if($('big').hidden)return;tilt={x:0,y:1};const mine=tilt;addEventListener('deviceorientation',onTilt);addEventListener('devicemotion',onMove);$('bg2').setAttribute('aria-pressed',true);note('Tilt your phone to roll them about');setTimeout(()=>{if(tilt===mine&&!mine.live){still();note('Tilt is not working on this device')}},1500)}catch(_){still();note('Tilt was not allowed')}};
+const back=()=>{cancelAnimationFrame(raf);raf=0;still();hold.clear();for(const b of glass)delete b.h;kd=null;auto=0;kn=0;bits=[];$('big').hidden=true;document.querySelector('main').inert=$('gear').inert=false;$('gear').focus({preventScroll:true})};
+const show=()=>{$('set').close();$('big').hidden=false;document.querySelector('main').inert=$('gear').inert=true;note();lay();if(!glass.length){const G=L.g,n=Math.floor(room()*.72),per=Math.floor((G.r-G.l)/(L.R*2.1));for(let i=0;i<n;i++)glass.push(ball(G.l+L.R*1.05+(i%per)*L.R*2.1+Math.random(),G.b-L.R-(i/per|0)*L.R*2))}$('bx').focus({preventScroll:true});last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)};
+$('bigb').onclick=show;$('bx').onclick=back;$('bt').onclick=turn;$('bs').onclick=()=>jolt(1);$('bg2').onclick=tilting;$('bm').onclick=()=>{let n=0;while(n<5&&glass.length+tray.length<room()){drop();n++}n?FX.drop():note('It is completely full!')};
+$('big').addEventListener('keydown',e=>{if(e.key==='Escape')back()});addEventListener('resize',()=>{if(!$('big').hidden)lay()});
+return{peek:()=>({L,glass,tray,pops,kn,tilt,run:!!raf})}})();
 const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
 const add=()=>{const q=norm($('like').value);if(!q)return;const a=A.find(a=>norm(a.t)===q)||A.find(a=>norm(a.t).startsWith(q))||(q.length>2&&A.find(a=>norm(a.t).includes(q)));
  if(!a){say('That one is not in the machine. Try another title you like.');return}
