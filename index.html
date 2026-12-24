@@ -45,7 +45,7 @@ button[aria-pressed=true]{background:var(--blue);color:var(--on);border-color:va
 @media(prefers-reduced-motion:reduce){.spin,.drop{animation:none}}
 @media(max-width:620px){#slip:has(.cv){grid-template-columns:1fr}#slip .cv{max-width:210px;margin:auto}.hero{grid-template-columns:minmax(0,1fr)}.stick{position:static}#mach{max-width:260px}}
 /*info*/.info{display:flex;gap:12px;align-items:center;margin:8px 0}.info span{display:block;font-size:15px}.age{flex:none}/*end*/
-.po{position:relative;display:block;aspect-ratio:2/3;width:100%;border-radius:14px;overflow:hidden;color:#fff;container-type:inline-size}.po svg{position:absolute;inset:0;width:100%;height:100%}.po span{position:absolute;left:8%;right:8%;bottom:6%;font:400 12px/1.12 "Dela Gothic One",Impact,sans-serif;font-size:11.5cqw;overflow-wrap:break-word}
+.po{position:relative;display:block;aspect-ratio:2/3;width:100%;border-radius:14px;overflow:hidden;color:#fff;container-type:inline-size}.po svg{position:absolute;inset:0;width:100%;height:100%}.po span{position:absolute;left:8%;right:8%;bottom:6%;font:400 12px/1.12 "Dela Gothic One",Impact,sans-serif;font-size:11.5cqw;overflow-wrap:break-word}.po .lg{font-size:9cqw}
 </style></head><body>
 <main>
 <section class="band"><div class="in hero">
@@ -285,7 +285,7 @@ Comedy:(b,c)=>`<circle cx="100" cy="102" r="58" fill="${c}"/><path d="M66 90q10-
 Action:(b,c)=>`<path d="M100 28l16 44 42-22-18 42 44 14-44 16 18 42-42-20-16 44-16-44-42 20 18-42-44-16 44-14-18-42 42 22z" fill="${c}"/><path d="M112 66L78 112h22l-12 36 38-50h-24z" fill="${b}"/>`,
 Drama:(b,c)=>`<path d="M34 108q6-62 66-62t66 62q-16-14-33 0q-16-14-33 0q-16-14-33 0q-17-14-33 0z" fill="${c}"/><path d="M100 104v50q0 14-14 14t-14-12" stroke="${c}" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M40 134l-8 20M150 128l-8 20M168 146l-6 16" stroke="${c}" stroke-width="5" stroke-linecap="round"/>`};
 const poster=(a,k)=>{const i=A.indexOf(a),[d,m,c]=PAL[(i*3+a.y)%PAL.length],g=Object.keys(ART).find(x=>a.x.includes(x))||'Drama';
-return `<div class="po ${k}" role="img" aria-label="Poster for ${esc(a.t)}"><svg viewBox="0 0 200 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g${k}${i}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${m}"/><stop offset="1" stop-color="${d}"/></linearGradient></defs><rect width="200" height="300" fill="url(#g${k}${i})"/><path d="M0 200L200 150v150H0z" fill="${d}"/>${ART[g](m,c)}</svg><span${a.t.length>26?" style="font-size:9cqw"":""}>${esc(a.t)}</span></div>`};
+return `<div class="po ${k}" role="img" aria-label="Poster for ${esc(a.t)}"><svg viewBox="0 0 200 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g${k}${i}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${m}"/><stop offset="1" stop-color="${d}"/></linearGradient></defs><rect width="200" height="300" fill="url(#g${k}${i})"/><path d="M0 200L200 150v150H0z" fill="${d}"/>${ART[g](m,c)}</svg><span class="${a.t.length>26?'lg':''}">${esc(a.t)}</span></div>`};
 const btns=t=>`<button data-act="saved" data-t="${esc(t)}" aria-pressed="${S.saved.includes(t)}">${S.saved.includes(t)?'On watchlist':'Add to watchlist'}</button><button data-act="seen" data-t="${esc(t)}" aria-pressed="${S.seen.includes(t)}">${S.seen.includes(t)?'Seen':'Seen it'}</button>`;
 const slip=()=>{const a=by[S.cur];if(!a){$('slip').innerHTML='<div><h3>Nothing in the chute yet</h3><p>Turn the knob to get a suggestion.</p></div>';$('out').innerHTML='';return}
  const w=why(a),q=encodeURIComponent(a.t);
