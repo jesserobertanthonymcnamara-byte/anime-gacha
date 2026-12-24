@@ -44,7 +44,7 @@ button[aria-pressed=true]{background:var(--blue);color:var(--on);border-color:va
 #knob:focus-visible,#out:focus-visible{outline:4px solid var(--blue);outline-offset:4px;border-radius:50%}
 #knob.back{transition:transform .35s cubic-bezier(.3,1.4,.6,1)}#knob.auto{transition:transform .7s ease-in-out}#knob.idle{animation:nudge 1s 1.8s 2 ease-in-out}
 .drop{animation:d .55s cubic-bezier(.3,1.5,.6,1) backwards}.wait{cursor:pointer;transform-box:fill-box;transform-origin:50% 90%;animation:wob 1.1s .7s infinite ease-in-out}
-.tip{text-align:center;font-weight:700;margin-top:8px;min-height:26px}
+#snd{display:block;margin:6px auto 0}.tip{text-align:center;font-weight:700;margin-top:8px;min-height:26px}
 #pop,#load{position:fixed;inset:0;display:grid;place-items:center;z-index:50}#pop{pointer-events:none;overflow:hidden}#pop:empty{display:none}
 #pop svg{width:min(62vw,280px);overflow:visible}#pop .a{animation:up .75s .3s cubic-bezier(.3,0,.7,1) both}#pop .b{animation:dn .75s .3s cubic-bezier(.3,0,.7,1) both}#pop .z{transform-origin:100px 100px;animation:zm .32s ease-out both}#pop i{position:absolute;left:50%;top:50%;width:13px;height:13px;border-radius:4px;animation:fly .8s .32s ease-out both}
 #load{background:#d9262b;color:#fff;align-content:center;gap:22px;animation:gone .3s 8s forwards}#load.bye{animation:gone .3s forwards}#load svg{width:min(46vw,190px);overflow:visible}#load p{font:400 28px/1.1 "Dela Gothic One",Impact,sans-serif}#load .c{transform-origin:100px 178px;animation:wob .8s infinite ease-in-out}
@@ -75,7 +75,7 @@ button[aria-pressed=true]{background:var(--blue);color:var(--on);border-color:va
 <g id="knob" class="idle" tabindex="0" role="button" aria-label="Turn the knob"><circle cx="222" cy="350" r="49" fill="#c3c9d4"/><circle cx="222" cy="350" r="42" fill="#eef1f6"/><path d="M180 350a42 42 0 0 0 84 0z" fill="#d5dae4"/><rect x="209" y="306" width="26" height="88" rx="13" fill="#1746c7"/><rect x="213" y="311" width="7" height="78" rx="3" fill="#6f95ff"/></g>
 <path d="M66 470v-50q0-36 38-36t38 36v50z" fill="#4a0a12"/><g id="out"></g>
 <path d="M60 460h88v14q0 6-6 6H66q-6 0-6-6z" fill="#c3c9d4"/>
-</svg><p class="tip" id="tip">Drag the knob round, or flick the capsules</p></div>
+</svg><p class="tip" id="tip">Drag the knob round, or flick the capsules</p><button id="snd" aria-pressed="true">Sound on</button></div>
 <div><h1>What anime should I watch?</h1>
 <fieldset><legend>I want something</legend><div class="row" id="moods"></div></fieldset>
 <div class="two"><label><span class="lab">Genre</span><select id="genre"></select></label><label><span class="lab">Length</span><select id="len"><option value="">Any length</option><option value="m">Film</option><option value="s">Up to 13 episodes</option><option value="n">14 to 30 episodes</option><option value="l">Longer than 30</option></select></label></div>
@@ -302,7 +302,7 @@ const JW=({GB:'uk',CA:'ca',AU:'au',IE:'ie',NZ:'nz',IN:'in'})[(navigator.language
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const col=a=>C[G.indexOf(a.x.find(x=>G.includes(x)))%C.length];
 const cap=(x,y,r,c,rot=0)=>`<g transform="translate(${x} ${y}) rotate(${rot})"><circle r="${r}" fill="#fffdf5"/><path d="M${-r} 0a${r} ${r} 0 0 1 ${2*r} 0z" fill="${c}"/><rect x="${-r}" y="-2" width="${2*r}" height="4" fill="#2b0f14" opacity=".28"/><path d="M${-r*.62} ${-r*.3}a${r*.7} ${r*.7} 0 0 1 ${r*.5} ${-r*.42}" stroke="#fff" stroke-width="${r*.14}" stroke-linecap="round" fill="none" opacity=".8"/></g>`;
-let S={svc:'mine',mood:'',genre:'',len:'',mat:false,liked:[],saved:[],seen:[],cur:null,recent:[]},tab='match',show=12;
+let S={snd:true,svc:'mine',mood:'',genre:'',len:'',mat:false,liked:[],saved:[],seen:[],cur:null,recent:[]},tab='match',show=12;
 const clean=o=>{const s={...S,...o};for(const k of['liked','saved','seen','recent'])s[k]=(Array.isArray(s[k])?s[k]:[]).filter(t=>by[t]);if(!by[s.cur])s.cur=null;return s};
 const keep=()=>{try{localStorage.setItem('anime-gacha',JSON.stringify(S))}catch(e){}};
 const shared=(a,b)=>a.x.filter(x=>b.x.includes(x));
@@ -342,10 +342,23 @@ const list=()=>{const p=pool(),src=tab==='match'?p.map(o=>o.a):S[tab].map(t=>by[
  $('tabs').innerHTML=[['match','Matches',p.length],['saved','Watchlist',S.saved.length],['seen','Seen',S.seen.length]].map(([k,n,c])=>`<button data-tab="${k}" aria-pressed="${tab===k}">${n} (${c})</button>`).join('');
  $('list').innerHTML=src.slice(0,show).map(a=>`<div class="it">${poster(a,'sm')}<div><b>${esc(a.t)}</b><span class="meta">${a.y}, ${esc(a.n)}${a.r?', mature':''}</span><p>${esc(a.d)}</p>${INFO[a.t]}<div class="row">${btns(a.t)}</div></div></div>`).join('')||`<p>${{match:none(),saved:'Nothing saved yet. Add a suggestion to keep it here.',seen:'Mark shows you have seen and they stop being suggested.'}[tab]}</p>`;
  $('more').hidden=src.length<=show};
-const draw=()=>{keep();if(pend&&!pool().some(o=>o.a.t===pend))unpend();$('moods').innerHTML=M.map(([k,n])=>`<button data-mood="${k}" aria-pressed="${S.mood===k}">${n}</button>`).join('');
+const draw=()=>{keep();$('snd').textContent=S.snd?'Sound on':'Sound off';$('snd').setAttribute('aria-pressed',S.snd);if(pend&&!pool().some(o=>o.a.t===pend))unpend();$('moods').innerHTML=M.map(([k,n])=>`<button data-mood="${k}" aria-pressed="${S.mood===k}">${n}</button>`).join('');
  $('genre').value=S.genre;$('len').value=S.len;$('svc').value=S.svc;$('mat').checked=S.mat;
  $('liked').innerHTML=S.liked.map(t=>`<button data-un="${esc(t)}" aria-label="Remove ${esc(t)}">${esc(t)} ×</button>`).join('');slip();list()};
 const say=t=>$('msg').textContent=t;
+// Sounds are made here, with no files. Phones only allow them after a first tap, so every tap tries to wake the audio.
+let AC=null,vol=null,noise=null,lastClack=0;
+const sound=()=>{if(!S.snd)return;try{if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();vol=AC.createGain();vol.gain.value=.55;vol.connect(AC.destination);noise=AC.createBuffer(1,AC.sampleRate*.2|0,AC.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}if(AC.state!=='running')AC.resume()?.catch(()=>{})}catch(e){AC=null}};
+for(const k of['pointerdown','pointerup','touchend','click','keydown'])addEventListener(k,sound,true);
+const live=()=>S.snd&&AC&&AC.state==='running';
+const env=(g,t,v,len)=>{g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+len);g.connect(vol)};
+const tone=(f,f2,len,v,at=0,type='sine')=>{if(!live())return;const t=AC.currentTime+at,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f2,t+len);env(g,t,v,len);o.connect(g);o.start(t);o.stop(t+len+.02)};
+const hiss=(f,len,v,at=0)=>{if(!live())return;const t=AC.currentTime+at,o=AC.createBufferSource(),q=AC.createBiquadFilter(),g=AC.createGain();o.buffer=noise;q.type='bandpass';q.frequency.value=f;q.Q.value=1.2;env(g,t,v,len);o.connect(q);q.connect(g);o.start(t);o.stop(t+len+.02)};
+const FX={tick:(at=0)=>{hiss(2600,.035,.5,at);tone(420,210,.04,.22,at,'square')},
+ clack:()=>{const n=performance.now();if(n-lastClack<85)return;lastClack=n;const f=700+Math.random()*500;tone(f,f*.6,.06,.2,0,'triangle');hiss(3200,.025,.22)},
+ drop:()=>{tone(190,70,.2,.6,.16);hiss(900,.07,.4,.16);tone(260,130,.1,.3,.36);hiss(1400,.04,.2,.36)},
+ pop:()=>{tone(240,950,.09,.5);hiss(1800,.09,.6)},
+ yay:()=>[523,659,784,1047].forEach((f,i)=>tone(f,f,.42,.22,i*.075,'triangle'))};
 // Choosing: pick() returns a title, or null after saying why not.
 const pick=()=>{const p=pool();if(!p.length){say(none());return null}
  let c=p.filter(o=>!S.recent.includes(o.a.t)&&o.a.t!==S.cur);if(!c.length){S.recent=[];c=p.filter(o=>o.a.t!==S.cur);if(!c.length){say('That is the only match. Loosen a choice for more.');return null}}
@@ -365,29 +378,29 @@ let last=0;const loop=t=>{const n=Math.min(3,Math.max(1,Math.round((t-last)/16.7
 const wake=()=>{quiet=0;if(!raf){last=performance.now();raf=requestAnimationFrame(loop)}};
 const shake=(f,x,y)=>{if(calm.matches)return;for(const b of B){const d=x==null?0:Math.hypot(b.x-x,b.y-y);if(d<95){b.vx+=(Math.random()-.5)*f*1.4;b.vy-=(.4+Math.random()*.6)*f}}wake()};
 const spot=e=>{const m=$('mach').getScreenCTM().inverse(),p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m);return{x:p.x,y:p.y}};
-$('glass').addEventListener('pointerdown',e=>{const p=spot(e);if(calm.matches)return;shake(9,p.x,p.y);hand=p;$('glass').setPointerCapture(e.pointerId)});
-$('glass').addEventListener('pointermove',e=>{if(hand){hand=spot(e);wake()}});
+$('glass').addEventListener('pointerdown',e=>{const p=spot(e);FX.clack();if(calm.matches)return;shake(9,p.x,p.y);hand=p;$('glass').setPointerCapture(e.pointerId)});
+$('glass').addEventListener('pointermove',e=>{if(hand){const n=spot(e);if(Math.hypot(n.x-hand.x,n.y-hand.y)>5&&n.x>42&&n.x<318&&n.y>50&&n.y<266)FX.clack();hand=n;wake()}});
 for(const k of['pointerup','pointercancel','lostpointercapture'])$('glass').addEventListener(k,()=>{hand=null;wake()});
 // Knob, chute and opening.
 const rest='Drag the knob round, or flick the capsules',tip=t=>$('tip').textContent=t;
 let ang=0,busy=false,drag=null;
 const rot=(v,c='')=>{ang=v;$('knob').setAttribute('class',c);$('knob').style.transform=`rotate(${v}deg)`};
 const unpend=()=>{pend=null;$('out').innerHTML='';for(const k of['tabindex','role','aria-label'])$('out').removeAttribute(k);$('go').textContent='Turn the knob';tip(rest)};
-const dispense=t=>{pend=t;const c=col(by[t]);let b=B[0];for(const q of B)if(q.y-q.x*.3>b.y-b.x*.3)b=q;
+const dispense=t=>{pend=t;FX.drop();const c=col(by[t]);let b=B[0];for(const q of B)if(q.y-q.x*.3>b.y-b.x*.3)b=q;
  b.x=80+Math.random()*200;b.y=W.t+W.R;b.vx=b.vy=0;b.c=C[Math.random()*7|0];$('caps').children[B.indexOf(b)].children[1].setAttribute('fill',b.c);shake(4);
  $('out').innerHTML=`<g class="drop"><g class="wait">${cap(104,434,29,c,-18)}</g></g>`;$('out').setAttribute('tabindex','0');$('out').setAttribute('role','button');$('out').setAttribute('aria-label','Open the capsule');
  $('go').textContent='Open the capsule';tip('Tap the capsule to open it!')};
 const open=()=>{if(!pend||busy)return;const t=pend,c=col(by[t]);busy=true;unpend();
- const show1=()=>{S.cur=t;S.recent=[...S.recent,t].slice(-40);say('');draw();$('slip').scrollIntoView({block:innerWidth<=620?'start':'nearest',behavior:calm.matches?'auto':'smooth'})};
- if(calm.matches){show1();busy=false;return}
+ const show1=()=>{FX.yay();S.cur=t;S.recent=[...S.recent,t].slice(-40);say('');draw();$('slip').scrollIntoView({block:innerWidth<=620?'start':'nearest',behavior:calm.matches?'auto':'smooth'})};
+ if(calm.matches){FX.pop();show1();busy=false;return}
  $('pop').innerHTML=`<svg viewBox="0 0 200 200"><g class="z"><path class="b" d="M10 100a90 90 0 0 0 180 0z" fill="#fffdf5" stroke="#2b0f14" stroke-width="3"/><path class="a" d="M10 100a90 90 0 0 1 180 0z" fill="${c}" stroke="#2b0f14" stroke-width="3"/></g></svg>`+Array.from({length:22},(_,i)=>{const a=i/22*6.283,d=120+i*37%110;return`<i style="background:${C[i%7]};--x:${(Math.cos(a)*d).toFixed()}px;--y:${(Math.sin(a)*d).toFixed()}px"></i>`}).join('');
- setTimeout(show1,480);setTimeout(()=>{$('pop').innerHTML='';busy=false},1200)};
+ setTimeout(FX.pop,290);setTimeout(show1,480);setTimeout(()=>{$('pop').innerHTML='';busy=false},1200)};
 const finish=from=>{const t=pick();if(!t){rot(from,'back');requestAnimationFrame(()=>rot(0,'back'));return}
- busy=true;say('');rot(from);$('knob').getBoundingClientRect();rot(360,'auto');shake(5);setTimeout(()=>{rot(0);busy=false;dispense(t)},calm.matches?0:Math.max(120,700*(360-from)/360))};
+ busy=true;say('');rot(from);$('knob').getBoundingClientRect();rot(360,'auto');shake(5);{const n=Math.round((360-from)/45);for(let i=0;i<n;i++)FX.tick(calm.matches?0:i*.7/8)}setTimeout(()=>{rot(0);busy=false;dispense(t)},calm.matches?0:Math.max(120,700*(360-from)/360))};
 const turn=()=>{if(busy)return;pend?open():finish(0)};
 const angle=e=>{const p=spot(e);return Math.atan2(p.y-350,p.x-222)*57.2958};
 $('knob').addEventListener('pointerdown',e=>{if(busy)return;e.preventDefault();if(pend){tip('Open your capsule first!');return}drag={at:angle(e),moved:0};$('knob').setPointerCapture(e.pointerId);rot(0)});
-$('knob').addEventListener('pointermove',e=>{if(!drag)return;const n=angle(e);let d=n-drag.at;d-=Math.round(d/360)*360;drag.at=n;drag.moved+=Math.abs(d);const v=Math.max(0,ang+d);if((v/45|0)!==(ang/45|0))shake(2.2);rot(v);if(v>40)tip('Keep turning!');if(v>=300){drag=null;finish(v)}});
+$('knob').addEventListener('pointermove',e=>{if(!drag)return;const n=angle(e);let d=n-drag.at;d-=Math.round(d/360)*360;drag.at=n;drag.moved+=Math.abs(d);const v=Math.max(0,ang+d);if((v/30|0)!==(ang/30|0)){FX.tick();shake(1.8)};rot(v);if(v>40)tip('Keep turning!');if(v>=300){drag=null;finish(v)}});
 $('knob').addEventListener('pointerup',()=>{if(!drag)return;const m=drag.moved;drag=null;if(m<12)finish(0);else{rot(0,'back');tip('Turn it all the way round, clockwise')}});
 $('knob').addEventListener('pointercancel',()=>{if(drag){drag=null;rot(0,'back');tip(rest)}});
 $('knob').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();turn()}});
@@ -403,7 +416,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.act){const l=S[d.act],on=l.includes(d.t),box=b.closest('#slip')?'#slip':'#list';S[d.act]=on?l.filter(t=>t!==d.t):[d.t,...l];if(d.act==='seen'&&!on)S.saved=S.saved.filter(t=>t!==d.t);sel=`${box} [data-act="${d.act}"][data-t="${CSS.escape(d.t)}"]`}
  else return;
  say('mood'in d&&!pool().length?none():'');draw();document.querySelector(sel)?.focus({preventScroll:true})});
-$('go').onclick=turn;$('add').onclick=add;$('more').onclick=()=>{show+=12;list()};
+$('go').onclick=turn;$('snd').onclick=()=>{S.snd=!S.snd;draw();if(S.snd){sound();setTimeout(FX.clack,60)}else AC?.suspend?.()?.catch(()=>{})};$('add').onclick=add;$('more').onclick=()=>{show+=12;list()};
 $('like').addEventListener('keydown',e=>{if(e.key==='Enter')add()});
 for(const k of['genre','len','svc'])$(k).onchange=e=>{S[k]=e.target.value;show=12;say(pool().length?'':none());draw()};
 $('mat').onchange=e=>{S.mat=e.target.checked;say('');draw()};
